@@ -1,0 +1,270 @@
+/* ===== ベース ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Helvetica Neue", Arial, sans-serif;
+  background: #f5f7fa;
+  color: #222;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== 画面切替 ===== */
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.screen.active {
+  display: block;
+}
+
+header {
+  margin-bottom: 24px;
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1a3a5c;
+}
+
+.subtitle {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #667;
+}
+
+/* ===== アップロード ===== */
+.upload-area {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  margin-bottom: 20px;
+}
+
+.file-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eef0f3;
+  flex-wrap: wrap;
+}
+
+.file-row:last-of-type {
+  border-bottom: none;
+}
+
+.file-row.optional {
+  opacity: 0.9;
+}
+
+.file-row label {
+  font-weight: 600;
+  min-width: 200px;
+  color: #334;
+}
+
+.file-row input[type="file"] {
+  flex: 1;
+  min-width: 180px;
+  font-size: 14px;
+}
+
+.file-name {
+  font-size: 12px;
+  color: #889;
+  font-family: monospace;
+}
+
+.labels-fallback {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #eef0f3;
+}
+
+.labels-fallback label {
+  display: block;
+  font-size: 13px;
+  color: #556;
+  margin-bottom: 6px;
+}
+
+.labels-fallback input[type="text"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d0d5dc;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+/* ===== ボタン ===== */
+.button-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 14px 22px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  background: #1a73e8;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.05s;
+  flex: 1;
+  min-width: 160px;
+}
+
+button:hover:not(:disabled) {
+  background: #1558b0;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  background: #bbc;
+  cursor: not-allowed;
+}
+
+.btn-small {
+  padding: 8px 14px;
+  font-size: 14px;
+  flex: 0;
+  min-width: auto;
+  background: #556;
+}
+
+.btn-small:hover:not(:disabled) {
+  background: #334;
+}
+
+/* ===== ステータス ===== */
+.status {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  min-height: 20px;
+}
+
+.status.success {
+  background: #e3f5e8;
+  color: #1f6b33;
+  border: 1px solid #b5e0c0;
+}
+
+.status.error {
+  background: #fce4e4;
+  color: #a81c1c;
+  border: 1px solid #f0b5b5;
+}
+
+.status.info {
+  background: #e6f0fc;
+  color: #1558b0;
+  border: 1px solid #bcd6f5;
+}
+
+/* ===== カメラ画面 ===== */
+.camera-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.camera-header h1 {
+  font-size: 20px;
+}
+
+.video-wrap {
+  position: relative;
+  width: 100%;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 16px;
+}
+
+#video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ===== 確率バー ===== */
+.result-bars {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  margin-bottom: 16px;
+}
+
+.bar-item {
+  margin-bottom: 12px;
+}
+
+.bar-item:last-child {
+  margin-bottom: 0;
+}
+
+.bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #334;
+}
+
+.bar-value {
+  font-family: monospace;
+  color: #667;
+}
+
+.bar-track {
+  height: 12px;
+  background: #eef0f3;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #1a73e8, #4a9cff);
+  border-radius: 6px;
+  transition: width 0.2s ease-out;
+}
+
+.bar-item.top .bar-label {
+  color: #1a73e8;
+}
+
+.bar-item.top .bar-fill {
+  background: linear-gradient(90deg, #0f8a3d, #3fbf6f);
+}
+
+/* ===== iPad向け調整 ===== */
+@media (min-width: 768px) {
+  h1 { font-size: 28px; }
+  .screen { padding: 32px; }
+}

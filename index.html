@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>TeachableMachine リアルタイム画像識別アプリ</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js"></script>
+</head>
+<body>
+  <!-- 画面1: モデル読み込み -->
+  <section id="screen-model" class="screen active">
+    <header>
+      <h1>モデル読み込み</h1>
+      <p class="subtitle">TeachableMachineでエクスポートした2つのファイルをアップロードしてください</p>
+    </header>
+
+    <div class="upload-area">
+      <div class="file-row">
+        <label for="model-json">① model.json</label>
+        <input type="file" id="model-json" accept=".json">
+        <span class="file-name" id="name-json">未選択</span>
+      </div>
+
+      <div class="file-row">
+        <label for="weights-bin">② weights.bin</label>
+        <input type="file" id="weights-bin" accept=".bin">
+        <span class="file-name" id="name-bin">未選択</span>
+      </div>
+
+      <div class="file-row optional">
+        <label for="metadata-json">③ metadata.json（任意）</label>
+        <input type="file" id="metadata-json" accept=".json">
+        <span class="file-name" id="name-meta">未選択</span>
+      </div>
+
+      <div class="labels-fallback">
+        <label for="labels-input">クラスラベル（metadata.jsonが無い場合、カンマ区切りで入力）</label>
+        <input type="text" id="labels-input" placeholder="例: りんご,みかん,バナナ">
+      </div>
+    </div>
+
+    <div class="button-row">
+      <button id="btn-load" disabled>モデル読込</button>
+      <button id="btn-goto-camera" disabled>カメラ画面へ ▶</button>
+    </div>
+
+    <div id="load-status" class="status"></div>
+  </section>
+
+  <!-- 画面2: リアルタイム判定 -->
+  <section id="screen-camera" class="screen">
+    <header class="camera-header">
+      <button id="btn-back" class="btn-small">◀ 戻る</button>
+      <h1>リアルタイム判定</h1>
+    </header>
+
+    <div class="video-wrap">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="capture" hidden></canvas>
+    </div>
+
+    <div id="result-bars" class="result-bars"></div>
+
+    <div class="button-row">
+      <button id="btn-record">📸 この判定を記録する</button>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
